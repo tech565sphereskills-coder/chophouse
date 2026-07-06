@@ -1,0 +1,112 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-full: 9999px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1rem;
+
+  /* Warm, smoky Nigerian street-food palette */
+  --background: oklch(0.16 0.018 50);          /* deep charcoal w/ warm tone */
+  --foreground: oklch(0.97 0.012 80);          /* warm cream */
+  --surface: oklch(0.19 0.022 50);
+  --surface-elevated: oklch(0.23 0.025 55);
+
+  --card: oklch(0.21 0.024 52);
+  --card-foreground: oklch(0.97 0.012 80);
+
+  --primary: oklch(0.72 0.19 45);              /* vibrant suya orange */
+  --primary-foreground: oklch(0.16 0.018 50);
+  --primary-glow: oklch(0.78 0.17 60);         /* amber glow */
+
+  --accent: oklch(0.62 0.21 28);               /* pepper red */
+  --accent-foreground: oklch(0.97 0.012 80);
+
+  --muted: oklch(0.26 0.022 55);
+  --muted-foreground: oklch(0.72 0.018 70);
+
+  --border: oklch(0.32 0.025 55 / 60%);
+  --ring: oklch(0.72 0.19 45);
+
+  --gradient-ember: linear-gradient(135deg, oklch(0.72 0.19 45), oklch(0.62 0.21 28));
+  --gradient-warm: linear-gradient(180deg, oklch(0.16 0.018 50 / 0%), oklch(0.13 0.018 50 / 0.95));
+  --shadow-ember: 0 20px 60px -20px oklch(0.62 0.21 28 / 0.55);
+  --shadow-card: 0 12px 40px -16px oklch(0 0 0 / 0.6);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility text-gradient-ember {
+  background: var(--gradient-ember);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-ember {
+  background: var(--gradient-ember);
+}
+
+@utility shadow-ember {
+  box-shadow: var(--shadow-ember);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+@utility noise {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(oklch(1 0 0 / 0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+}
